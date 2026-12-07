@@ -26,25 +26,25 @@ $anon      = isset($body['anonymous']) ? (bool)$body['anonymous']               
 $returnUrl = isset($body['return_url']) ? trim($body['return_url'])               : '';
 
 if (!$amount || $amount <= 0) {
-    echo json_encode(['success' => false, 'message' => 'Valor inválido.']);
+    echo json_encode(['success' => false, 'message' => 'Monto inválido.']);
     exit;
 }
 
-$externalRef = 'revival-' . time() . '-' . substr(md5(uniqid()), 0, 5);
+$externalRef = 'guigui-mx-' . time() . '-' . substr(md5(uniqid()), 0, 5);
 
 $payload = [
     'amount'             => $amount,
-    'currency'           => 'EUR',
+    'currency'           => 'MXN',
     'method'             => 'paypal',
-    'description'        => 'Donativo Revival Europa - Associação Cristã',
+    'description'        => 'Donativo Instituto Esperanza - Asociación Cristiana',
     'external_reference' => $externalRef,
     'payer'              => [
-        'name'    => $anon ? 'Anónimo' : ($nif ?: 'Doador'),
-        'country' => 'PT',
+        'name'    => $anon ? 'Anónimo' : ($nif ?: 'Donador'),
+        'country' => 'MX',
     ],
 ];
 if ($phone) {
-    $payload['payer']['phone'] = (strpos($phone, '+') === 0) ? $phone : ('+351' . $phone);
+    $payload['payer']['phone'] = (strpos($phone, '+') === 0) ? $phone : ('+52' . $phone);
 }
 if ($email && strpos($email, '@') !== false) {
     $payload['payer']['email'] = $email;
@@ -79,14 +79,14 @@ curl_close($ch);
 
 if ($response === false) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Erro na comunicação com o processador de pagamento.']);
+    echo json_encode(['success' => false, 'message' => 'Error de comunicación con el procesador de pago.']);
     exit;
 }
 
 $data = json_decode($response, true);
 
 if ($httpCode < 200 || $httpCode >= 300) {
-    $msg = isset($data['message']) ? $data['message'] : 'Erro ao processar pagamento.';
+    $msg = isset($data['message']) ? $data['message'] : 'Error al procesar el pago.';
     echo json_encode(['success' => false, 'message' => $msg]);
     exit;
 }
@@ -95,7 +95,7 @@ $redirectUrl = isset($data['next_action']['url']) ? $data['next_action']['url'] 
 
 echo json_encode([
     'success'     => true,
-    'message'     => 'Redirecionando para o PayPal...',
+    'message'     => 'Redirigiendo a PayPal...',
     'saleId'      => $data['id'],
     'redirectUrl' => $redirectUrl,
     'next_action' => isset($data['next_action']) ? $data['next_action'] : null,

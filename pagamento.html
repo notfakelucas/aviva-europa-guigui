@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es-MX">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pagamento</title>
+    <title>Pago</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- UTM Manager — deve vir PRIMEIRO -->
+
+    <!-- UTM Manager — debe ir PRIMERO -->
     <script src="utm.js"></script>
-    
+
     <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
@@ -119,7 +119,6 @@
             transition: opacity 0.3s ease;
         }
 
-        /* Type Cards for Step 1 */
         .donation-type-methods {
             display: flex;
             gap: 10px;
@@ -400,7 +399,6 @@
             font-weight: 800;
         }
 
-        /* Modal Styles */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(5px);
@@ -485,18 +483,18 @@
             <div class="logo-wrapper">
                 <div class="logo-main">
                     <i class="fa-solid fa-hands-holding-child"></i>
-                    <span class="logo-title">Revival Europa</span>
+                    <span class="logo-title">Revival México</span>
                 </div>
-                <div class="logo-subtitle">Associação Cristã</div>
+                <div class="logo-subtitle">Asociación Cristiana</div>
             </div>
         </header>
 
-        <!-- Step 1: Como quer doar? -->
+        <!-- Paso 1: ¿Cómo quieres donar? -->
         <div class="section-card">
             <div class="section-header">
                 <div class="section-title-wrap">
                     <div class="step-number">1</div>
-                    <h2 class="section-title">Como queres doar?</h2>
+                    <h2 class="section-title">¿Cómo quieres donar?</h2>
                 </div>
                 <div class="section-meta">
                     <i class="fa-solid fa-circle-check check-circle" style="opacity: 1;"></i>
@@ -504,26 +502,26 @@
             </div>
 
             <div class="donation-type-methods">
-                <!-- Com NIF -->
+                <!-- Con RFC -->
                 <div class="type-card" id="type-nif" onclick="selectType('nif')">
-                    <div class="type-card-title"><i class="fa-solid fa-percent"></i> Com NIF</div>
-                    <div class="type-card-desc">Recupera 25% no IRS · recibo no e-mail</div>
+                    <div class="type-card-title"><i class="fa-solid fa-percent"></i> Con RFC</div>
+                    <div class="type-card-desc">Deducible de impuestos · recibo al correo</div>
                 </div>
 
                 <!-- Anónimo -->
                 <div class="type-card active" id="type-anonimo" onclick="selectType('anonimo')">
                     <div class="type-card-title"><i class="fa-solid fa-ban"></i> Anónimo</div>
-                    <div class="type-card-desc">Sem recibo fiscal</div>
+                    <div class="type-card-desc">Sin comprobante fiscal</div>
                 </div>
             </div>
         </div>
 
-        <!-- Step 2: Dados -->
+        <!-- Paso 2: Datos -->
         <div class="section-card">
             <div class="section-header">
                 <div class="section-title-wrap">
                     <div class="step-number">2</div>
-                    <h2 class="section-title">Os teus dados</h2>
+                    <h2 class="section-title">Tus datos</h2>
                 </div>
                 <div class="section-meta">
                     <i class="fa-solid fa-circle-check check-circle" id="step2-check"></i>
@@ -531,27 +529,27 @@
             </div>
 
             <div id="nif-fields" style="display: none; margin-bottom: 20px;">
-                <label class="input-label">NIF</label>
+                <label class="input-label">RFC</label>
                 <input type="text" id="nif-input" class="phone-input" style="margin-bottom: 16px;"
-                    placeholder="Ex: 234567891">
+                    placeholder="Ej: XAXX010101000">
 
-                <label class="input-label">E-mail</label>
-                <input type="email" id="email-input" class="phone-input" placeholder="seu@email.com">
+                <label class="input-label">Correo electrónico</label>
+                <input type="email" id="email-input" class="phone-input" placeholder="tu@correo.com">
             </div>
 
-            <label class="input-label">Telemóvel</label>
+            <label class="input-label">Teléfono celular</label>
             <div class="phone-input-group">
-                <div class="country-code">+351</div>
-                <input type="tel" id="phone-input" class="phone-input" placeholder="912345678" value="">
+                <div class="country-code">+52</div>
+                <input type="tel" id="phone-input" class="phone-input" placeholder="5512345678" value="">
             </div>
         </div>
 
-        <!-- Step 3: Método de pagamento (apenas PayPal) -->
+        <!-- Paso 3: Método de pago (solo PayPal) -->
         <div class="section-card step-disabled" id="step3-container">
             <div class="section-header">
                 <div class="section-title-wrap">
                     <div class="step-number">3</div>
-                    <h2 class="section-title">Método de pagamento</h2>
+                    <h2 class="section-title">Método de pago</h2>
                 </div>
                 <div class="section-meta">
                     <i class="fa-solid fa-circle-check check-circle" id="step3-check"></i>
@@ -561,21 +559,21 @@
                 <div class="method-card active" id="method-paypal">
                     <i class="fa-solid fa-circle-check method-check"></i>
                     <img src="./paypal.png" alt="PayPal" class="method-logo-img">
-                    <div class="method-desc">Paga com saldo ou cartão via PayPal</div>
-                    <div class="method-footer footer-fast"><i class="fa-solid fa-bolt"></i> Rápido e Seguro</div>
+                    <div class="method-desc">Paga con saldo o tarjeta vía PayPal</div>
+                    <div class="method-footer footer-fast"><i class="fa-solid fa-bolt"></i> Rápido y Seguro</div>
                 </div>
             </div>
         </div>
 
         <div class="summary-card step-disabled" id="summary-container">
             <div class="summary-row">
-                <span>O teu donativo</span>
-                <span id="summary-amount-top">25 €</span>
+                <span>Tu donativo</span>
+                <span id="summary-amount-top">$500 MXN</span>
             </div>
             <div class="summary-divider"></div>
             <div class="summary-total">
                 <span>Total a pagar</span>
-                <span class="amount" id="summary-amount-total">25 €</span>
+                <span class="amount" id="summary-amount-total">$500 MXN</span>
             </div>
         </div>
 
@@ -583,43 +581,43 @@
 
         <button class="btn-donate step-disabled" id="cta-container" onclick="processPayment()">
             <i class="fa-solid fa-lock"></i>
-            <span id="cta-amount">Doar 25 €</span> <i class="fa-solid fa-arrow-right"></i>
+            <span id="cta-amount">Donar $500 MXN</span> <i class="fa-solid fa-arrow-right"></i>
         </button>
 
         <div class="trust-badges">
             <div class="trust-badge"><i class="fa-solid fa-check"></i> 100% Seguro</div>
-            <div class="trust-badge"><i class="fa-solid fa-check"></i> Cartões aceites</div>
-            <div class="trust-badge"><i class="fa-solid fa-check"></i> Zero spam</div>
+            <div class="trust-badge"><i class="fa-solid fa-check"></i> Tarjetas aceptadas</div>
+            <div class="trust-badge"><i class="fa-solid fa-check"></i> Sin spam</div>
         </div>
 
-        <!-- Success Modal -->
+        <!-- Modal de Éxito -->
         <div id="success-modal" class="modal-overlay">
             <div class="modal-content">
                 <div class="modal-icon-wrap">
                     <div class="modal-icon-ring"></div>
                     <i class="fa-brands fa-paypal" style="font-size: 38px; color: #0070ba;"></i>
                 </div>
-                <h3 class="modal-title">Redirecionando...</h3>
-                <p class="modal-text" id="modal-message">A redirecionar com segurança para o PayPal para concluir o donativo...</p>
+                <h3 class="modal-title">Redirigiendo...</h3>
+                <p class="modal-text" id="modal-message">Redirigiendo de forma segura a PayPal para completar el donativo...</p>
                 <div class="modal-timer">
-                    <i class="fa-solid fa-lock"></i> Pagamento 100% seguro via PayPal
+                    <i class="fa-solid fa-lock"></i> Pago 100% seguro vía PayPal
                 </div>
             </div>
         </div>
 
         <div class="footer">
             <i class="fa-solid fa-lock" style="color: #cbd5e1;"></i>
-            Aviva Europa · Pagamentos seguros via PayPal
+            Revival México · Pagos seguros vía PayPal
         </div>
     </div>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const urlParams = new URLSearchParams(window.location.search);
             const amountParam = urlParams.get('amount');
-            const amount = amountParam ? amountParam : '25';
-            document.getElementById('summary-amount-top').innerText = amount + ' €';
-            document.getElementById('summary-amount-total').innerText = amount + ' €';
-            document.getElementById('cta-amount').innerText = 'Doar ' + amount + ' €';
+            const amount = amountParam ? amountParam : '500';
+            document.getElementById('summary-amount-top').innerText = '$' + parseInt(amount).toLocaleString('es-MX') + ' MXN';
+            document.getElementById('summary-amount-total').innerText = '$' + parseInt(amount).toLocaleString('es-MX') + ' MXN';
+            document.getElementById('cta-amount').innerText = 'Donar $' + parseInt(amount).toLocaleString('es-MX') + ' MXN';
 
             const phoneInput = document.getElementById('phone-input');
             const nifInput = document.getElementById('nif-input');
@@ -659,11 +657,11 @@
                 let isValid = false;
 
                 if (isNifSelected) {
-                    if (/^9\d{8}$/.test(phoneVal) && nifVal.length >= 9 && emailVal.includes('@')) {
+                    if (/^\d{10}$/.test(phoneVal) && nifVal.length >= 12 && emailVal.includes('@')) {
                         isValid = true;
                     }
                 } else {
-                    if (/^9\d{8}$/.test(phoneVal)) {
+                    if (/^\d{10}$/.test(phoneVal)) {
                         isValid = true;
                     }
                 }
@@ -690,17 +688,15 @@
         window.processPayment = function() {
             const ctaContainer = document.getElementById('cta-container');
             if(ctaContainer.classList.contains('step-disabled')) return;
-            
+
             const originalText = ctaContainer.innerHTML;
-            
-            // Mudar para estado de Loading
-            ctaContainer.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processando...';
+
+            ctaContainer.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Procesando...';
             ctaContainer.style.pointerEvents = 'none';
 
             const urlParams = new URLSearchParams(window.location.search);
-            const amount = parseFloat(urlParams.get('amount') || '5');
+            const amount = parseFloat(urlParams.get('amount') || '500');
 
-            // → Usar UTMManager para pegar UTMs completas (capturadas desde index.html)
             const trackingParameters = window.UTMManager
                 ? window.UTMManager.getTracking()
                 : {
@@ -716,15 +712,13 @@
                     fbc: (document.cookie.match('(^|;) *_fbc=([^;]*)') || [])[2] || null
                 };
 
-            // Gerar event_id único para deduplication pixel <-> CAPI
             const icEventId = 'ic_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
 
-            // Disparar InitiateCheckout no pixel browser (será deduplicado com CAPI via event_id)
             if (typeof fbq !== 'undefined') {
                 fbq('track', 'InitiateCheckout', {
                     value: amount,
-                    currency: 'EUR',
-                    content_name: 'Donativo Moçambique'
+                    currency: 'MXN',
+                    content_name: 'Donativo Guigui México'
                 }, { eventID: icEventId });
             }
 
@@ -740,9 +734,7 @@
                 anonymous: !document.getElementById('type-nif').classList.contains('active'),
                 return_url: returnUrl,
                 trackingParameters: trackingParameters,
-                // event_id para o CAPI corresponder ao pixel browser
                 icEventId: icEventId,
-                // event_source_url é obrigatório para nota alta no CAPI
                 eventSourceUrl: window.location.href
             };
 
@@ -754,10 +746,9 @@
             .then(response => response.json())
             .then(data => {
                 if(data.success && data.redirectUrl) {
-                    ctaContainer.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> A redirecionar...';
+                    ctaContainer.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> Redirigiendo...';
                     ctaContainer.style.backgroundColor = '#0070ba';
 
-                    // Mostrar modal de redirecionamento
                     const modal = document.getElementById('success-modal');
                     modal.style.display = 'flex';
                     modal.offsetHeight;
@@ -767,7 +758,7 @@
                         window.location.href = data.redirectUrl;
                     }, 400);
                 } else if (data.success) {
-                    ctaContainer.innerHTML = '<i class="fa-solid fa-check"></i> Redirecionando...';
+                    ctaContainer.innerHTML = '<i class="fa-solid fa-check"></i> Redirigiendo...';
                     ctaContainer.style.backgroundColor = '#0070ba';
                     if (data.redirectUrl) {
                         window.location.href = data.redirectUrl;
@@ -775,14 +766,14 @@
                 } else {
                     ctaContainer.innerHTML = originalText;
                     ctaContainer.style.pointerEvents = 'auto';
-                    alert('Erro: ' + (data.message || 'Não foi possível processar o pagamento.'));
+                    alert('Error: ' + (data.message || 'No fue posible procesar el pago.'));
                 }
             })
             .catch(err => {
                 console.error(err);
                 ctaContainer.innerHTML = originalText;
                 ctaContainer.style.pointerEvents = 'auto';
-                alert('Erro na comunicação com o servidor. Tenta novamente.');
+                alert('Error de comunicación con el servidor. Intenta de nuevo.');
             });
         }
     </script>

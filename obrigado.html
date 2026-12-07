@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es-MX">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Obrigado - Moçambique Solidário</title>
+    <title>¡Gracias! - Guigui México</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- UTM Manager — deve vir PRIMEIRO -->
+    <!-- UTM Manager — debe ir PRIMERO -->
     <script src="utm.js"></script>
 
     <!-- Meta Pixel Code -->
@@ -74,7 +74,6 @@
             width: 100%;
         }
 
-        /* Header (Clone from Index) */
         header {
             display: flex;
             justify-content: center;
@@ -120,7 +119,6 @@
             text-transform: uppercase;
         }
 
-        /* Success Animation */
         .success-icon-wrap {
             position: relative;
             width: 120px;
@@ -159,18 +157,10 @@
         }
 
         @keyframes pulse-glow {
-            0% {
-                transform: scale(0.8);
-                opacity: 0.3;
-            }
-
-            100% {
-                transform: scale(1.2);
-                opacity: 0.6;
-            }
+            0% { transform: scale(0.8); opacity: 0.3; }
+            100% { transform: scale(1.2); opacity: 0.6; }
         }
 
-        /* Typography */
         .title {
             font-size: 36px;
             font-weight: 900;
@@ -188,7 +178,6 @@
             font-weight: 500;
         }
 
-        /* Receipt Card */
         .receipt-card {
             width: 100%;
             background: white;
@@ -238,7 +227,6 @@
             height: 14px;
         }
 
-        /* Button */
         .btn-home {
             width: 100%;
             padding: 20px;
@@ -299,9 +287,9 @@
             <div class="logo-wrapper">
                 <div class="logo-main">
                     <i class="fa-solid fa-hands-holding-child"></i>
-                    <span class="logo-title">Revival Europa</span>
+                    <span class="logo-title">Revival México</span>
                 </div>
-                <div class="logo-subtitle">Associação Cristã</div>
+                <div class="logo-subtitle">Asociación Cristiana</div>
             </div>
         </header>
 
@@ -313,13 +301,13 @@
             </div>
         </div>
 
-        <h1 class="title">Obrigado!</h1>
-        <p class="subtitle">O teu donativo salva vidas.</p>
+        <h1 class="title">¡Gracias!</h1>
+        <p class="subtitle">Tu donativo salva vidas.</p>
 
         <div class="receipt-card">
             <div class="receipt-row">
                 <span class="receipt-label">Donativo</span>
-                <span class="receipt-value" id="amount-value">5,00 €</span>
+                <span class="receipt-value" id="amount-value">$500 MXN</span>
             </div>
             <div class="receipt-row">
                 <span class="receipt-label">Método</span>
@@ -329,38 +317,33 @@
             </div>
         </div>
 
-        <a href="index.html" class="btn-home">Voltar ao Início</a>
+        <a href="index.html" class="btn-home">Volver al Inicio</a>
 
         <div class="trust-footer" style="position: relative; bottom: 0; margin-top: 40px;">
             <div class="logo">
-                <img src="logo.png" alt="Revival Europa - Associação Cristã" style="max-height: 30px;">
+                <img src="logo.png" alt="Revival México - Asociación Cristiana" style="max-height: 30px;">
             </div>
-            <div class="text">Agradecemos profundamente pelo teu apoio às crianças.</div>
+            <div class="text">Agradecemos profundamente tu apoyo a los niños.</div>
         </div>
 
-        </div> <!-- close content-wrapper -->
+        </div>
     </div>
 
     <script>
         const urlParams = new URLSearchParams(window.location.search);
-        const amount = parseFloat(urlParams.get('amount') || '5');
+        const amount = parseFloat(urlParams.get('amount') || '500');
         const method = urlParams.get('method') || 'paypal';
 
-        document.getElementById('amount-value').innerText = amount.toFixed(2).replace('.', ',') + ' €';
+        document.getElementById('amount-value').innerText = '$' + amount.toLocaleString('es-MX') + ' MXN';
 
-        if (method === 'multibanco') {
-            document.getElementById('method-badge-container').innerHTML = '<img src="./multibanco-logo.svg" alt="Multibanco" style="height: 35px;">';
-        } else {
-            document.getElementById('method-badge-container').innerHTML = '<img src="./paypal.png" alt="PayPal" style="height: 35px;">';
-        }
+        document.getElementById('method-badge-container').innerHTML = '<img src="./paypal.png" alt="PayPal" style="height: 35px;">';
 
-        // Disparar Purchase no pixel browser
         if (typeof fbq !== 'undefined') {
             var _purchaseEventId = 'pv_purchase_' + Date.now();
             fbq('track', 'Purchase', {
                 value: amount,
-                currency: 'EUR',
-                content_name: 'Donativo Moçambique'
+                currency: 'MXN',
+                content_name: 'Donativo Guigui México'
             }, { eventID: _purchaseEventId });
         }
     </script>

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="es-MX">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Opções de Donativo - Guigui</title>
+    <title>Opciones de Donativo - Guigui</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- UTM Manager — deve vir PRIMEIRO -->
+
+    <!-- UTM Manager — debe ir PRIMERO -->
     <script src="utm.js"></script>
 
     <!-- Meta Pixel Code -->
@@ -23,10 +23,8 @@
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '1608143177581694');
-    // ViewContent com event_id para deduplication
     var _pvEventId = 'pv_opcoes_' + Date.now();
     fbq('track', 'PageView', {}, { eventID: _pvEventId });
-    // ViewContent - usuário chegou nas opções de valor
     var _vcEventId = 'vc_opcoes_' + Date.now();
     fbq('track', 'ViewContent', {}, { eventID: _vcEventId });
     </script>
@@ -43,7 +41,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
         body { font-family: 'Outfit', sans-serif; background-color: #f1f5f9; display: flex; justify-content: center; -webkit-font-smoothing: antialiased; }
         .mobile-container { width: 100%; max-width: 414px; background-color: #ffffff; min-height: 100vh; box-shadow: 0 4px 20px rgba(0,0,0,0.05); position: relative; overflow-x: hidden; padding-bottom: 30px; }
-        
+
         .top-header { background: linear-gradient(135deg, #115934 0%, #0a3d22 100%); color: white; padding: 24px 20px; border-radius: 0 0 24px 24px; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(17,89,52,0.1); }
         .campaign-info { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
         .campaign-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #2F9D67; font-size: 18px; color: white; border: 2px solid rgba(255,255,255,0.2); }
@@ -72,7 +70,7 @@
         .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .option-card { text-decoration: none; border: 2px solid #f1f5f9; border-radius: 12px; padding: 16px 8px; position: relative; background-color: white; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70px; text-align: center; -webkit-tap-highlight-color: transparent; }
         .option-card:active { background-color: #f8fcf9; border-color: #115934; }
-        
+
         .option-card.full-width { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding: 16px 20px; min-height: 60px; }
         .option-card.full-width .card-amount { margin-bottom: 0; font-size: 16px; color: #0f172a; }
         .option-card.full-width .card-desc { font-size: 13px; color: #64748b; font-weight: 600; }
@@ -81,8 +79,8 @@
 
         .card-amount { font-size: 18px; font-weight: 800; color: #1e293b; pointer-events: none; }
         .card-star { color: #fbbf24; font-size: 12px; margin-top: 4px; pointer-events: none; }
-        
-        input[type=number]::-webkit-inner-spin-button, 
+
+        input[type=number]::-webkit-inner-spin-button,
         input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
 
@@ -93,12 +91,10 @@
         .btn-custom { width: 100%; height: 50px; background: #115934; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; font-family: 'Outfit', sans-serif; }
         .custom-error { display: none; color: #ef4444; font-size: 12px; font-weight: 600; margin-top: 8px; width: 100%; text-align: center; }
 
-        /* Social Proof Toast */
         .social-proof-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background-color: rgba(15, 23, 42, 0.95); color: white; padding: 12px 20px; border-radius: 30px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; z-index: 100; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: max-content; max-width: 90%; pointer-events: none; border: 1px solid rgba(255,255,255,0.1); }
         .social-proof-toast.show { transform: translateX(-50%) translateY(0); }
         .social-proof-icon { color: #8CF085; font-size: 16px; }
         .social-proof-toast strong { color: #8CF085; font-weight: 800; }
-
 
         header {
             display: flex;
@@ -148,20 +144,20 @@
 </head>
 <body>
     <div class="mobile-container">
-        
+
         <!-- Social Proof Toast -->
         <div id="social-toast" class="social-proof-toast">
             <i class="fa-solid fa-heart social-proof-icon"></i>
-            <span id="social-toast-text"><strong>A Maria</strong> acabou de doar 25€</span>
+            <span id="social-toast-text"><strong>María</strong> acaba de donar $500</span>
         </div>
 
         <header>
             <div class="logo-wrapper">
                 <div class="logo-main">
                     <i class="fa-solid fa-hands-holding-child"></i>
-                    <span class="logo-title">Revival Europa</span>
+                    <span class="logo-title">Revival México</span>
                 </div>
-                <div class="logo-subtitle">Associação Cristã</div>
+                <div class="logo-subtitle">Asociación Cristiana</div>
             </div>
         </header>
 
@@ -169,58 +165,58 @@
             <div class="campaign-info">
                 <div class="campaign-avatar"><i class="fa-solid fa-hands-holding-child"></i></div>
                 <div class="campaign-details">
-                    <span class="campaign-status">CAUSA ATIVA • URGENTE</span>
-                    <span class="campaign-title">Salvar o Guigui</span>
+                    <span class="campaign-status">CAUSA ACTIVA • URGENTE</span>
+                    <span class="campaign-title">Salvar a Guigui</span>
                 </div>
             </div>
             <div class="header-stats">
                 <div class="header-amount-left">
-                    <span class="header-amount">890.000 €</span>
-                    <span class="header-goal">/ 3.119.400 €</span>
+                    <span class="header-amount">$890,000</span>
+                    <span class="header-goal">/ $3,119,400</span>
                 </div>
                 <span class="header-percent">29%</span>
             </div>
             <div class="header-progress-bg"><div class="header-progress-fill"></div></div>
-            <div class="header-bottom-stats"><span>2.229.400 € em falta</span></div>
+            <div class="header-bottom-stats"><span>$2,229,400 MXN faltantes</span></div>
         </div>
 
         <div class="content-area">
             <div class="irs-banner">
                 <i class="fa-solid fa-file-invoice-dollar irs-icon"></i>
-                <span class="irs-text">Ao doar 30€ ou mais, recupera até <strong>25% no IRS.</strong></span>
+                <span class="irs-text">Tu donativo puede ser <strong>deducible de impuestos ante el SAT.</strong></span>
             </div>
 
-            <h2 class="section-title">ESCOLHA O SEU VALOR</h2>
+            <h2 class="section-title">ELIGE TU MONTO</h2>
             <div class="options-grid">
-                <div class="option-card" onclick="handleOptionClick(20)"><div class="card-amount">20 €</div></div>
-                
-                <div class="option-card" style="border-color: #115934; background-color: #f8fcf9;" onclick="handleOptionClick(25)">
-                    <div class="popular-badge">MAIS POPULAR</div>
-                    <div class="card-amount" style="color: #115934;">25 €</div>
+                <div class="option-card" onclick="handleOptionClick(200)"><div class="card-amount">$200</div></div>
+
+                <div class="option-card" style="border-color: #115934; background-color: #f8fcf9;" onclick="handleOptionClick(500)">
+                    <div class="popular-badge">MÁS POPULAR</div>
+                    <div class="card-amount" style="color: #115934;">$500</div>
                     <i class="fa-solid fa-star card-star"></i>
                 </div>
 
-                <div class="option-card" onclick="handleOptionClick(35)"><div class="card-amount">35 €</div></div>
-                <div class="option-card" onclick="handleOptionClick(50)"><div class="card-amount">50 €</div></div>
-                <div class="option-card" onclick="handleOptionClick(75)"><div class="card-amount">75 €</div></div>
-                <div class="option-card" onclick="handleOptionClick(100)"><div class="card-amount">100 €</div></div>
-                <div class="option-card" onclick="handleOptionClick(150)"><div class="card-amount">150 €</div></div>
-                <div class="option-card" onclick="handleOptionClick(250)"><div class="card-amount">250 €</div></div>
-                <div class="option-card" onclick="handleOptionClick(500)"><div class="card-amount">500 €</div></div>
+                <div class="option-card" onclick="handleOptionClick(700)"><div class="card-amount">$700</div></div>
+                <div class="option-card" onclick="handleOptionClick(1000)"><div class="card-amount">$1,000</div></div>
+                <div class="option-card" onclick="handleOptionClick(1500)"><div class="card-amount">$1,500</div></div>
+                <div class="option-card" onclick="handleOptionClick(2000)"><div class="card-amount">$2,000</div></div>
+                <div class="option-card" onclick="handleOptionClick(3000)"><div class="card-amount">$3,000</div></div>
+                <div class="option-card" onclick="handleOptionClick(5000)"><div class="card-amount">$5,000</div></div>
+                <div class="option-card" onclick="handleOptionClick(10000)"><div class="card-amount">$10,000</div></div>
 
                 <div class="option-card full-width" id="btn-outro-valor" onclick="showCustomInput()">
-                    <div class="card-amount">Outro valor</div>
-                    <div class="card-desc">Escolher <i class="fa-solid fa-chevron-right" style="margin-left: 4px; font-size: 11px; color: #115934;"></i></div>
+                    <div class="card-amount">Otro monto</div>
+                    <div class="card-desc">Elegir <i class="fa-solid fa-chevron-right" style="margin-left: 4px; font-size: 11px; color: #115934;"></i></div>
                 </div>
-                
+
                 <div class="option-card full-width" id="custom-valor-box" style="display: none; flex-direction: column; padding: 20px 16px; border-color: #115934; background-color: #f8fcf9;">
-                    <div style="font-size: 12px; font-weight: 800; color: #115934; margin-bottom: 12px; text-transform: uppercase; width: 100%; text-align: left;">Insira o valor</div>
+                    <div style="font-size: 12px; font-weight: 800; color: #115934; margin-bottom: 12px; text-transform: uppercase; width: 100%; text-align: left;">Ingresa el monto</div>
                     <div class="custom-input-wrapper">
-                        <span class="currency-symbol">€</span>
-                        <input type="number" id="custom-amount" class="custom-input" placeholder="10" max="1000" min="10">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="custom-amount" class="custom-input" placeholder="100" max="20000" min="100">
                     </div>
                     <button class="btn-custom" onclick="submitCustomAmount()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
-                    <div id="custom-error" class="custom-error">Insira um valor válido (mínimo 10€, até 1000€).</div>
+                    <div id="custom-error" class="custom-error">Ingresa un monto válido (mínimo $100, hasta $20,000).</div>
                 </div>
             </div>
         </div>
@@ -232,62 +228,60 @@
             document.getElementById('custom-valor-box').style.display = 'flex';
             document.getElementById('custom-amount').focus();
         }
-        
+
         function submitCustomAmount() {
             const val = parseInt(document.getElementById('custom-amount').value);
-            if (val >= 10 && val <= 1000) { 
-                handleOptionClick(val); 
-            } else { 
-                document.getElementById('custom-error').style.display = 'block'; 
+            if (val >= 100 && val <= 20000) {
+                handleOptionClick(val);
+            } else {
+                document.getElementById('custom-error').style.display = 'block';
             }
         }
 
         // Social Proof Logic
-        let names = ["A Maria de Lisboa", "O João do Porto", "A Ana de Coimbra", "O Tiago de Braga", "A Sofia de Faro", "O Rui de Aveiro", "A Inês de Leiria", "O Pedro de Sintra", "A Filipa de Cascais", "O Nuno de Setúbal", "A Catarina de Évora", "O Miguel de Guimarães", "A Beatriz de Aveiro", "O Tomás de Viseu", "A Mariana de Braga", "O Diogo de Faro"];
-        const amounts = [25, 50, 15, 100, 20, 35, 10, 5];
-        
+        let names = ["María de CDMX", "Carlos de Monterrey", "Ana de Guadalajara", "Luis de Puebla", "Sofía de Querétaro", "Roberto de León", "Valentina de Mérida", "Jorge de Tijuana", "Fernanda de Cancún", "Miguel de Toluca", "Paola de Veracruz", "Arturo de Chihuahua", "Daniela de Hermosillo", "Alejandro de Morelia", "Gabriela de San Luis Potosí", "Enrique de Aguascalientes"];
+        const amounts = [500, 1000, 300, 2000, 400, 700, 200, 150];
+
         let currentTotal = 890000;
         const goalTotal = 3119400;
 
         function formatNumber(num) {
-            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         }
 
         function updateStats(addedAmount) {
             currentTotal += addedAmount;
             if (currentTotal > goalTotal) currentTotal = goalTotal;
-            
+
             const percent = Math.floor((currentTotal / goalTotal) * 100);
             const missing = goalTotal - currentTotal;
 
-            document.querySelector('.header-amount').innerText = formatNumber(currentTotal) + ' €';
+            document.querySelector('.header-amount').innerText = '$' + formatNumber(currentTotal);
             document.querySelector('.header-percent').innerText = percent + '%';
             document.querySelector('.header-progress-fill').style.width = percent + '%';
-            document.querySelector('.header-bottom-stats span').innerText = formatNumber(missing) + ' € em falta';
+            document.querySelector('.header-bottom-stats span').innerText = '$' + formatNumber(missing) + ' MXN faltantes';
         }
 
         function showSocialProof() {
-            if (names.length === 0) return; // Parar de mostrar quando a lista de nomes acabar
-            
+            if (names.length === 0) return;
+
             const toast = document.getElementById('social-toast');
             const text = document.getElementById('social-toast-text');
-            
-            // Escolhe e remove o nome para não repetir
+
             const randomNameIndex = Math.floor(Math.random() * names.length);
             const randomName = names[randomNameIndex];
             names.splice(randomNameIndex, 1);
-            
+
             const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
-            
-            text.innerHTML = `<strong>${randomName}</strong> acabou de doar ${randomAmount}€`;
+
+            text.innerHTML = `<strong>${randomName}</strong> acaba de donar $${randomAmount}`;
             toast.classList.add('show');
-            
+
             updateStats(randomAmount);
-            
+
             setTimeout(() => {
                 toast.classList.remove('show');
-                
-                // Próximo disparo randomizado entre 5000ms (5s) e 7000ms (7s)
+
                 if (names.length > 0) {
                     const nextInterval = Math.floor(Math.random() * (7000 - 5000 + 1)) + 5000;
                     setTimeout(showSocialProof, nextInterval);
@@ -298,12 +292,10 @@
         setTimeout(showSocialProof, 2000);
 
         function handleOptionClick(amount) {
-            // Disparar AddToCart no pixel (valor selecionado)
             if (typeof fbq !== 'undefined') {
                 var _atcEventId = 'atc_' + amount + '_' + Date.now();
-                fbq('track', 'AddToCart', { value: amount, currency: 'EUR', content_name: 'Donativo' }, { eventID: _atcEventId });
+                fbq('track', 'AddToCart', { value: amount, currency: 'MXN', content_name: 'Donativo' }, { eventID: _atcEventId });
             }
-            // Navegar com UTMs preservadas
             if (window.UTMManager) {
                 UTMManager.navigate('pagamento.html', { amount: amount });
             } else {

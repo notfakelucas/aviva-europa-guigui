@@ -8,44 +8,44 @@ module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Method not allowed' });
 
-  const clientId = process.env.XXPAY_CLIENT_ID || 'xxc_n6ahpk3i8zocyguimy5wsbvezkkb';
-  const clientSecret = process.env.XXPAY_CLIENT_SECRET || 'xxs_7dOcGaa6TvEW3nOoz5v07g8Gt8MH7WI1JhRcIoW0';
+  const clientId = process.env.XXPAY_CLIENT_ID;
+  const clientSecret = process.env.XXPAY_CLIENT_SECRET;
 
   if (!clientId || !clientSecret) {
     console.error('[checkout] Missing XXPAY credentials');
-    return res.status(500).json({ success: false, message: 'Erro de configuração do servidor.' });
+    return res.status(500).json({ success: false, message: 'Error de configuración del servidor.' });
   }
 
   const { amount, phone, nif, email, method = 'paypal', anonymous, return_url } = req.body || {};
 
   if (!amount || isNaN(parseFloat(amount))) {
-    return res.status(400).json({ success: false, message: 'Valor inválido.' });
+    return res.status(400).json({ success: false, message: 'Monto inválido.' });
   }
 
   const cleanPhone = phone ? phone.replace(/\s+/g, '') : '';
-  const externalRef = `revival-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const externalRef = `guigui-mx-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
   const body = {
     amount: parseFloat(amount),
-    currency: 'EUR',
+    currency: 'MXN',
     method: 'paypal',
-    description: 'Donativo Revival Europa - Associação Cristã',
+    description: 'Donativo Instituto Esperanza - Asociación Cristiana',
     external_reference: externalRef,
     payer: {
-      name: anonymous ? 'Anónimo' : (nif || 'Doador'),
-      country: 'PT',
+      name: anonymous ? 'Anónimo' : (nif || 'Donador'),
+      country: 'MX',
     },
   };
 
   if (cleanPhone) {
-    body.payer.phone = cleanPhone.startsWith('+') ? cleanPhone : `+351${cleanPhone}`;
+    body.payer.phone = cleanPhone.startsWith('+') ? cleanPhone : `+52${cleanPhone}`;
   }
 
   if (email && email.includes('@')) {
     body.payer.email = email;
   }
 
-  const origin = req.headers['origin'] || (req.headers['referer'] ? new URL(req.headers['referer']).origin : 'https://aviva-europa-guigui.vercel.app');
+  const origin = req.headers['origin'] || (req.headers['referer'] ? new URL(req.headers['referer']).origin : 'https://esperanca-guigui.vercel.app');
   const callbackUrl = process.env.XXPAY_CALLBACK_URL || `${origin}/api/webhook`;
   body.callback_url = callbackUrl;
   body.return_url = return_url || `${origin}/obrigado.html?amount=${amount}&method=paypal`;
@@ -65,7 +65,7 @@ module.exports = async (req, res) => {
     const data = await xxpayRes.json();
 
     if (!xxpayRes.ok) {
-      const msg = data.message || data.error || 'Erro ao processar pagamento.';
+      const msg = data.message || data.error || 'Error al procesar el pago.';
       console.error('[checkout] XXPay error:', xxpayRes.status, msg);
       return res.status(200).json({ success: false, message: msg });
     }
@@ -74,13 +74,13 @@ module.exports = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: 'Redirecionando para o PayPal...',
+      message: 'Redirigiendo a PayPal...',
       saleId: data.id,
       redirectUrl: redirectUrl,
       next_action: data.next_action,
     });
   } catch (err) {
     console.error('[checkout] fetch error:', err);
-    return res.status(500).json({ success: false, message: 'Erro na comunicação com o processador de pagamento.' });
+    return res.status(500).json({ success: false, message: 'Error de comunicación con el procesador de pago.' });
   }
 };
